@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vaadivaasal Turf - Step Into the Arena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes slow-zoom {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-slow-zoom {
+            animation: slow-zoom 20s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(0, 255, 156, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(0, 255, 156, 0.8); }
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            will-change: box-shadow;
+        }
+
+        .border-gradient-animated {
+            position: relative;
+            background: linear-gradient(#131313, #131313) padding-box,
+                        linear-gradient(45deg, #00FF9C, #00c1fd, #00FF9C) border-box;
+            border: 2px solid transparent;
+            background-size: 200% 200%;
+            animation: gradient-move 3s linear infinite;
+        }
+
+        @keyframes gradient-move {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particle {
+            position: absolute;
+            background: #00FF9C;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float 5s infinite ease-in-out;
+            will-change: transform, opacity;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-20px) translateX(10px); opacity: 0.6; }
+        }
+
+        @keyframes ripple {
+            0% { box-shadow: 0 0 0 0 rgba(0, 255, 156, 0.4); }
+            100% { box-shadow: 0 0 0 20px rgba(0, 255, 156, 0); }
+        }
+
+        .animate-ripple {
+            animation: ripple 2s infinite;
+        }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+            pointer-events: none;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .toast-slide-down {
+            transform: translateY(-20px) translateX(-50%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease;
+        }
+        .toast-slide-down.show {
+            transform: translateY(40px) translateX(-50%);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @keyframes custom-spin {
+            to { transform: rotate(360deg); }
+        }
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: currentColor;
+            border-radius: 50%;
+            animation: custom-spin 0.8s linear infinite;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#0e0e0e",
+                        "on-primary-fixed": "#002110",
+                        "on-surface-variant": "#b9cbbc",
+                        "surface-bright": "#3a3939",
+                        "on-tertiary-fixed-variant": "#5700c9",
+                        "on-primary-fixed-variant": "#00522f",
+                        "surface-container-high": "#2a2a2a",
+                        "outline-variant": "#3b4b3f",
+                        "on-surface": "#e5e2e1",
+                        "on-primary": "#00391f",
+                        "tertiary-container": "#e7d9ff",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-secondary": "#003548",
+                        "background": "#131313",
+                        "on-tertiary-fixed": "#23005b",
+                        "outline": "#849587",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#56ffa7",
+                        "primary-fixed-dim": "#00e38a",
+                        "surface-dim": "#131313",
+                        "on-secondary-fixed": "#001e2b",
+                        "surface-container-highest": "#353534",
+                        "secondary-container": "#00c1fd",
+                        "surface-variant": "#353534",
+                        "on-tertiary-container": "#7623ff",
+                        "error-container": "#93000a",
+                        "primary": "#f3fff3",
+                        "tertiary-fixed-dim": "#d1bcff",
+                        "on-primary-container": "#007142",
+                        "on-secondary-container": "#004b65",
+                        "surface-container": "#201f1f",
+                        "surface-container-low": "#1c1b1b",
+                        "inverse-primary": "#006d40",
+                        "on-tertiary": "#3c0090",
+                        "secondary": "#8fd8ff",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary": "#fffaff",
+                        "on-background": "#e5e2e1",
+                        "surface-tint": "#00e38a",
+                        "secondary-fixed": "#c2e8ff",
+                        "on-error": "#690005",
+                        "primary-container": "#00ff9c",
+                        "inverse-on-surface": "#313030",
+                        "on-secondary-fixed-variant": "#004d67",
+                        "secondary-fixed-dim": "#75d1ff",
+                        "on-error-container": "#ffdad6",
+                        "surface": "#131313"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "1.5rem",
+                        "margin": "auto",
+                        "gutter": "24px",
+                        "xs": "0.5rem",
+                        "sm": "1rem",
+                        "lg": "2.5rem",
+                        "xl": "4rem",
+                        "max_width": "1280px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Lexend"],
+                        "body-lg": ["Lexend"],
+                        "h1": ["Space Grotesk"],
+                        "button": ["Space Grotesk"],
+                        "h3": ["Space Grotesk"],
+                        "h2": ["Space Grotesk"],
+                        "display-hero": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "h1": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button": ["16px", { "lineHeight": "1", "fontWeight": "600" }],
+                        "h3": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "h2": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-hero": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "label-caps": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-container-lowest text-on-background font-body-md antialiased overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-neutral-950/40 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<div class="flex justify-between items-center h-20 px-8 max-w-[1440px] mx-auto">
+<div class="text-2xl font-black italic tracking-tighter text-white font-['Space_Grotesk']">
+<span class="text-[#00FF9C]">VAADIVAASAL TURF</span>
+</div>
+<div class="hidden md:flex space-x-8">
+<a class="text-[#00FF9C] border-b-2 border-[#00FF9C] pb-1 drop-shadow-[0_0_10px_rgba(0,255,156,0.8)] font-['Space_Grotesk'] uppercase tracking-widest text-xs font-bold transition-all duration-500 ease-out active:scale-95" href="#">Book Turf</a>
+<a class="text-white/60 hover:text-white transition-colors hover:text-[#00FF9C] hover:drop-shadow-[0_0_5px_rgba(0,255,156,0.5)] font-['Space_Grotesk'] uppercase tracking-widest text-xs font-bold transition-all duration-500 ease-out active:scale-95" href="#">Locations</a>
+<a class="text-white/60 hover:text-white transition-colors hover:text-[#00FF9C] hover:drop-shadow-[0_0_5px_rgba(0,255,156,0.5)] font-['Space_Grotesk'] uppercase tracking-widest text-xs font-bold transition-all duration-500 ease-out active:scale-95" href="#">Tournaments</a>
+<a class="text-white/60 hover:text-white transition-colors hover:text-[#00FF9C] hover:drop-shadow-[0_0_5px_rgba(0,255,156,0.5)] font-['Space_Grotesk'] uppercase tracking-widest text-xs font-bold transition-all duration-500 ease-out active:scale-95" href="#">Academy</a>
+<a class="text-white/60 hover:text-white transition-colors hover:text-[#00FF9C] hover:drop-shadow-[0_0_5px_rgba(0,255,156,0.5)] font-['Space_Grotesk'] uppercase tracking-widest text-xs font-bold transition-all duration-500 ease-out active:scale-95" href="#">Membership</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-white/60 hover:text-[#00FF9C] transition-all duration-500 ease-out active:scale-95">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="bg-[#00FF9C] text-black font-['Space_Grotesk'] tracking-tight font-bold px-6 py-3 rounded-full hover:bg-white hover:drop-shadow-[0_0_15px_rgba(0,255,156,0.8)] transition-all duration-500 ease-out active:scale-95">
+                Book Now
+            </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0 overflow-hidden" id="parallax-bg">
+<img alt="dramatic night view of an empty sports stadium illuminated by bright floodlights, deep black sky, artificial green turf" class="w-full h-full object-cover opacity-30 animate-slow-zoom" data-alt="dramatic night view of an empty sports stadium illuminated by bright floodlights, deep black sky, artificial green turf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsNNMV2MW1IQzOK_YyuYj7EhLUZ4UAHuj7v8hMmXiUtgfeE6d1d2Lht9MWz0j9atqYFJY0GVyQO2EbE58hTqOYSuowuwWvpqggr7EbnXLAKdrPD--kOiYKcfR8FigcH-ZCf9XGcoC4H34QfN9x_-MuU9VxEn5JQgpHWBFGtNZcYqJ1d-NazZS0xXopCNtmj48M266tm1Zu_caHflla9-TCMoO0JgEwSz8S-M7BHndnsWEOR0C8xWYGLeO5FBdBkVxh8WuprUp64kc"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface-container-lowest/80 via-surface-container-lowest/40 to-surface-container-lowest"></div>
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary-container/10 via-transparent to-transparent"></div>
+<!-- Stadium Lights Glows -->
+<div class="absolute top-0 left-0 w-1/3 h-full bg-gradient-to-r from-primary-container/10 to-transparent mix-blend-screen opacity-50 blur-3xl"></div>
+<div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-secondary-container/10 to-transparent mix-blend-screen opacity-50 blur-3xl"></div>
+<!-- Particles -->
+<div class="particle w-2 h-2 left-[10%] top-[20%]"></div>
+<div class="particle w-3 h-3 left-[80%] top-[15%]" style="animation-delay: 1s;"></div>
+<div class="particle w-1.5 h-1.5 left-[30%] top-[70%]" style="animation-delay: 2s;"></div>
+<div class="particle w-2.5 h-2.5 left-[70%] top-[60%]" style="animation-delay: 0.5s;"></div>
+</div>
+<div class="relative z-10 text-center max-w-[1280px] mx-auto px-8 flex flex-col items-center fade-in-up">
+<div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 backdrop-blur-md border border-white/10 mb-8 hover:bg-white/10 transition-colors">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse-glow"></span>
+<span class="font-label-caps text-label-caps text-on-surface">TURF AVAILABLE NOW</span>
+</div>
+<h1 class="font-display-hero text-5xl md:text-display-hero text-transparent bg-clip-text bg-gradient-to-r from-[#00FF9C] to-[#00c1fd] mb-6 drop-shadow-[0_0_20px_rgba(0,255,156,0.4)]">
+            Step Into the Arena
+        </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-10 text-lg md:text-xl">
+            Book your game at Vaadivaasal Turf — where passion meets professional-grade performance.
+        </p>
+<div class="flex flex-col sm:flex-row gap-6">
+<button class="font-button text-button bg-primary-container text-on-primary-container px-10 py-4 rounded-full animate-pulse-glow hover:scale-[1.03] hover:bg-white transition-all duration-500">
+                Book Your Slot
+            </button>
+<button class="font-button text-button px-10 py-4 rounded-full border-gradient-animated text-white hover:text-primary-container transition-colors duration-500">
+                Explore Turf
+            </button>
+</div>
+</div>
+</header>
+<!-- Trust & Stats -->
+<section class="py-12 border-y border-white/5 bg-surface-container-low/50 backdrop-blur-sm relative z-20">
+<div class="max-w-[1280px] mx-auto px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-white/10">
+<div class="p-4 fade-in-up" style="transition-delay: 0.1s;">
+<div class="text-4xl md:text-5xl font-h1 text-white mb-2 drop-shadow-[0_0_10px_rgba(0,255,156,0.3)]">500+</div>
+<div class="font-label-caps text-on-surface-variant tracking-widest text-sm">GAMES PLAYED</div>
+</div>
+<div class="p-4 fade-in-up" style="transition-delay: 0.2s;">
+<div class="text-4xl md:text-5xl font-h1 text-white mb-2 drop-shadow-[0_0_10px_rgba(0,193,253,0.3)]">1000+</div>
+<div class="font-label-caps text-on-surface-variant tracking-widest text-sm">HAPPY PLAYERS</div>
+</div>
+<div class="p-4 fade-in-up" style="transition-delay: 0.3s;">
+<div class="text-4xl md:text-5xl font-h1 text-white mb-2 drop-shadow-[0_0_10px_rgba(0,255,156,0.3)]">24/7</div>
+<div class="font-label-caps text-on-surface-variant tracking-widest text-sm">AVAILABILITY</div>
+</div>
+</div>
+</section>
+<!-- How It Works -->
+<section class="py-xl max-w-[1280px] mx-auto px-8 relative overflow-hidden" id="how-it-works">
+<div class="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary-container/10 to-transparent -z-10"></div>
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-h2 text-h2 text-white mb-4">How It Works</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Get from booking to playing in four simple steps.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+<!-- Connecting Line (Desktop) -->
+<div class="hidden md:block absolute top-12 left-[12.5%] right-[12.5%] h-0.5 bg-white/10 z-0">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container w-1/2 opacity-50 blur-sm"></div>
+</div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center text-center group fade-in-up" style="transition-delay: 0.1s;">
+<div class="w-24 h-24 rounded-full bg-surface-container border border-white/10 flex items-center justify-center mb-6 group-hover:border-primary-container/50 group-hover:shadow-[0_0_30px_rgba(0,255,156,0.2)] group-hover:-translate-y-2 transition-all duration-500">
+<span class="material-symbols-outlined text-3xl text-primary-container group-hover:scale-[1.04] transition-transform">sports_soccer</span>
+</div>
+<h4 class="font-h3 text-xl text-white mb-2">1. Select Sport</h4>
+<p class="text-on-surface-variant text-sm">Choose between football or cricket configurations.</p>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center text-center group fade-in-up" style="transition-delay: 0.2s;">
+<div class="w-24 h-24 rounded-full bg-surface-container border border-white/10 flex items-center justify-center mb-6 group-hover:border-secondary-container/50 group-hover:shadow-[0_0_30px_rgba(0,193,253,0.2)] group-hover:-translate-y-2 transition-all duration-500">
+<span class="material-symbols-outlined text-3xl text-secondary-container group-hover:scale-[1.04] transition-transform">schedule</span>
+</div>
+<h4 class="font-h3 text-xl text-white mb-2">2. Choose Slot</h4>
+<p class="text-on-surface-variant text-sm">Pick an available time that works for your team.</p>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center text-center group fade-in-up" style="transition-delay: 0.3s;">
+<div class="w-24 h-24 rounded-full bg-surface-container border border-white/10 flex items-center justify-center mb-6 group-hover:border-primary-container/50 group-hover:shadow-[0_0_30px_rgba(0,255,156,0.2)] group-hover:-translate-y-2 transition-all duration-500">
+<span class="material-symbols-outlined text-3xl text-primary-container group-hover:scale-[1.04] transition-transform">check_circle</span>
+</div>
+<h4 class="font-h3 text-xl text-white mb-2">3. Confirm</h4>
+<p class="text-on-surface-variant text-sm">Secure your booking with instant confirmation.</p>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center text-center group fade-in-up" style="transition-delay: 0.4s;">
+<div class="w-24 h-24 rounded-full bg-surface-container border border-white/10 flex items-center justify-center mb-6 group-hover:border-secondary-container/50 group-hover:shadow-[0_0_30px_rgba(0,193,253,0.2)] group-hover:-translate-y-2 transition-all duration-500">
+<span class="material-symbols-outlined text-3xl text-secondary-container group-hover:scale-[1.04] transition-transform">celebration</span>
+</div>
+<h4 class="font-h3 text-xl text-white mb-2">4. Play</h4>
+<p class="text-on-surface-variant text-sm">Step onto the premium turf and enjoy the game.</p>
+</div>
+</div>
+</section>
+<!-- Facilities -->
+<section class="py-xl max-w-[1280px] mx-auto px-8" id="facilities">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-h2 text-h2 text-white mb-4">Premium Facilities</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Experience the best-in-class sports infrastructure designed for peak performance.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+<!-- Facility Card -->
+<div class="bg-surface-container/30 backdrop-blur-xl border border-white/5 rounded-2xl p-8 hover:-translate-y-2 hover:border-primary-container/50 hover:shadow-[0_10px_40px_rgba(0,255,156,0.06)] hover:scale-[1.03] transition-all duration-500 group relative overflow-hidden fade-in-up">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/0 to-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center mb-6 group-hover:scale-[1.04] transition-transform duration-500 border border-white/5">
+<span class="material-symbols-outlined text-4xl text-primary-container" data-icon="sports_cricket">sports_cricket</span>
+</div>
+<h3 class="font-h3 text-xl text-white mb-3">Cricket</h3>
+<p class="font-body-md text-sm text-on-surface-variant">Professional-grade astroturf with superior shock pads for realistic bounce.</p>
+</div>
+<!-- Facility Card -->
+<div class="bg-surface-container/30 backdrop-blur-xl border border-white/5 rounded-2xl p-8 hover:-translate-y-2 hover:border-secondary-container/50 hover:shadow-[0_10px_40px_rgba(0,193,253,0.06)] hover:scale-[1.03] transition-all duration-500 group relative overflow-hidden fade-in-up" style="transition-delay: 0.1s;">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary-container/0 to-secondary-container/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center mb-6 group-hover:scale-[1.04] transition-transform duration-500 border border-white/5">
+<span class="material-symbols-outlined text-4xl text-secondary-container" data-icon="sports_soccer">sports_soccer</span>
+</div>
+<h3 class="font-h3 text-xl text-white mb-3">Football</h3>
+<p class="font-body-md text-sm text-on-surface-variant">FIFA-approved turf quality. 5v5 and 7v7 dynamic configurations available.</p>
+</div>
+<!-- Facility Card -->
+<div class="bg-surface-container/30 backdrop-blur-xl border border-white/5 rounded-2xl p-8 hover:-translate-y-2 hover:border-primary-container/50 hover:shadow-[0_10px_40px_rgba(0,255,156,0.06)] hover:scale-[1.03] transition-all duration-500 group relative overflow-hidden fade-in-up" style="transition-delay: 0.2s;">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container/0 to-primary-container/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center mb-6 group-hover:scale-[1.04] transition-transform duration-500 border border-white/5">
+<span class="material-symbols-outlined text-4xl text-primary-container" data-icon="sports_tennis">sports_tennis</span>
+</div>
+<h3 class="font-h3 text-xl text-white mb-3">Badminton</h3>
+<p class="font-body-md text-sm text-on-surface-variant">BWF standard synthetic mats offering optimal grip and reduced impact.</p>
+</div>
+<!-- Facility Card -->
+<div class="bg-surface-container/30 backdrop-blur-xl border border-white/5 rounded-2xl p-8 hover:-translate-y-2 hover:border-secondary-container/50 hover:shadow-[0_10px_40px_rgba(0,193,253,0.06)] hover:scale-[1.03] transition-all duration-500 group relative overflow-hidden fade-in-up" style="transition-delay: 0.3s;">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary-container/0 to-secondary-container/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="w-16 h-16 rounded-xl bg-surface-container flex items-center justify-center mb-6 group-hover:scale-[1.04] transition-transform duration-500 border border-white/5">
+<span class="material-symbols-outlined text-4xl text-secondary-container" data-icon="stadium">stadium</span>
+</div>
+<h3 class="font-h3 text-xl text-white mb-3">Night Lighting</h3>
+<p class="font-body-md text-sm text-on-surface-variant">800 LUX LED floodlights ensuring daytime visibility during night matches.</p>
+</div>
+</div>
+</section>
+<!-- Pricing -->
+<section class="py-xl max-w-[1280px] mx-auto px-8" id="pricing">
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-h2 text-h2 text-white mb-4">Transparent Pricing</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Premium turf experience at competitive rates.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+<!-- Normal Card -->
+<div class="bg-surface-container/30 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:scale-[1.03] transition-transform duration-500 fade-in-up">
+<div class="text-on-surface-variant font-label-caps mb-4">DAY TIME</div>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-4xl font-h1 text-white">₹800</span>
+<span class="text-on-surface-variant">/ hour</span>
+</div>
+<ul class="space-y-4 mb-8 text-sm text-on-surface">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check</span> 6 AM to 4 PM</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check</span> Standard Equipment</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check</span> Changing Rooms</li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-white/20 hover:bg-white/5 transition-colors text-white font-button">Book Day Slot</button>
+</div>
+<!-- Peak Card (Highlighted) -->
+<div class="bg-surface-container border-2 border-primary-container/50 rounded-2xl p-8 shadow-[0_0_30px_rgba(0,255,156,0.15)] relative scale-[1.03] animate-pulse-glow z-10 fade-in-up" style="transition-delay: 0.1s;">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary-container px-4 py-1 rounded-full text-xs font-bold tracking-wider">POPULAR</div>
+<div class="text-primary-container font-label-caps mb-4">PEAK HOURS</div>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-5xl font-h1 text-white drop-shadow-[0_0_10px_rgba(0,255,156,0.3)]">₹1200</span>
+<span class="text-on-surface-variant">/ hour</span>
+</div>
+<ul class="space-y-4 mb-8 text-sm text-on-surface">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check</span> 4 PM to 12 AM</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check</span> Professional Lighting</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check</span> Premium Equipment</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary-container text-sm">check</span> Priority Support</li>
+</ul>
+<button class="w-full py-4 rounded-lg bg-primary-container text-on-primary-container font-button hover:shadow-[0_0_20px_rgba(0,255,156,0.4)] transition-all">Book Peak Slot</button>
+</div>
+<!-- Tournament Card -->
+<div class="bg-surface-container/30 backdrop-blur-md border border-white/10 rounded-2xl p-8 hover:scale-[1.03] transition-transform duration-500 fade-in-up" style="transition-delay: 0.2s;">
+<div class="text-on-surface-variant font-label-caps mb-4">TOURNAMENT</div>
+<div class="flex items-baseline gap-2 mb-6">
+<span class="text-4xl font-h1 text-white">Custom</span>
+</div>
+<ul class="space-y-4 mb-8 text-sm text-on-surface">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-container text-sm">check</span> Full Day Access</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-container text-sm">check</span> Trophy &amp; Medals Setup</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary-container text-sm">check</span> Dedicated Referee</li>
+</ul>
+<button class="w-full py-3 rounded-lg border border-white/20 hover:bg-white/5 transition-colors text-white font-button">Contact Us</button>
+</div>
+</div>
+</section>
+<!-- Booking UI -->
+<section class="py-xl max-w-[1280px] mx-auto px-8 relative" id="booking">
+<!-- Success Toast Mock -->
+<div class="absolute top-0 left-1/2 toast-slide-down bg-surface-container border border-primary-container text-white px-6 py-3 rounded-full shadow-[0_0_20px_rgba(0,255,156,0.2)] flex items-center gap-3 z-50">
+<span class="material-symbols-outlined text-primary-container">check_circle</span>
+<span class="text-sm font-medium">Booking confirmed!</span>
+</div>
+<div class="text-center mb-16 fade-in-up">
+<h2 class="font-h2 text-h2 text-white mb-4">Reserve Your Arena</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Select your preferred slot and get instant confirmation.</p>
+</div>
+<div class="absolute top-1/2 left-0 right-0 h-[200px] bg-primary-container/5 blur-[100px] -z-10 rounded-full"></div>
+<div class="bg-surface-container/60 backdrop-blur-2xl border border-white/10 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex flex-col lg:flex-row fade-in-up">
+<!-- Calendar Side -->
+<div class="p-8 md:p-10 border-b lg:border-b-0 lg:border-r border-white/10 w-full lg:w-1/3 bg-surface-container-low/50">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-h3 text-xl text-white">October 2024</h3>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center mb-6 text-on-surface-variant font-label-caps text-xs">
+<div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div>
+</div>
+<div class="grid grid-cols-7 gap-y-4 gap-x-2 text-center font-body-md text-sm">
+<div class="py-2 text-surface-variant">28</div>
+<div class="py-2 text-surface-variant">29</div>
+<div class="py-2 text-surface-variant">30</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04]">1</div>
+<div class="py-2 bg-primary-container text-on-primary-container rounded-full shadow-[0_0_15px_rgba(0,255,156,0.6)] font-bold cursor-pointer scale-[1.04] relative group">
+                    2
+                    <div class="absolute -top-1 -right-1 w-2 h-2 bg-white rounded-full"></div>
+</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04] relative">
+                    3
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-secondary-container rounded-full"></div>
+</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04]">4</div>
+<!-- Row 2 -->
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04]">5</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04]">6</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04]">7</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04] relative">
+                    8
+                    <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-secondary-container rounded-full"></div>
+</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04]">9</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04]">10</div>
+<div class="py-2 text-white hover:bg-white/10 rounded-full cursor-pointer transition-all hover:scale-[1.04]">11</div>
+</div>
+<div class="mt-8 pt-6 border-t border-white/5 flex items-center justify-between text-xs text-on-surface-variant">
+<div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-secondary-container"></div> Available Slots</div>
+<div class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-surface-variant"></div> Fully Booked</div>
+</div>
+</div>
+<!-- Slots & Form Side -->
+<div class="p-8 md:p-10 w-full lg:w-2/3 flex flex-col gap-10">
+<div>
+<h3 class="font-h3 text-xl text-white mb-6">Available Slots for Oct 2</h3>
+<div class="flex flex-wrap gap-4">
+<button class="px-6 py-3 rounded-xl font-button text-sm border border-white/10 text-white hover:border-secondary-container hover:text-secondary-container hover:bg-secondary-container/5 transition-all hover:-translate-y-1">17:00</button>
+<button class="px-6 py-3 rounded-xl font-button text-sm border border-white/10 text-white hover:border-secondary-container hover:text-secondary-container hover:bg-secondary-container/5 transition-all hover:-translate-y-1">18:00</button>
+<button class="px-6 py-3 rounded-xl font-button text-sm bg-primary-container text-on-primary-container shadow-[0_0_20px_rgba(0,255,156,0.4)] scale-105 border border-primary-container ring-2 ring-primary-container/20">19:00</button>
+<button class="px-6 py-3 rounded-xl font-button text-sm border border-white/5 text-white/30 bg-surface-container-highest/30 cursor-not-allowed relative overflow-hidden group">
+                        20:00
+                        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]"></div>
+</button>
+<button class="px-6 py-3 rounded-xl font-button text-sm border border-white/10 text-white hover:border-secondary-container hover:text-secondary-container hover:bg-secondary-container/5 transition-all hover:-translate-y-1">21:00</button>
+<button class="px-6 py-3 rounded-xl font-button text-sm border border-white/10 text-white hover:border-secondary-container hover:text-secondary-container hover:bg-secondary-container/5 transition-all hover:-translate-y-1">22:00</button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs text-on-surface-variant font-label-caps">TURF TYPE</label>
+<select class="w-full bg-surface-container-highest/50 border border-white/10 rounded-xl px-4 py-4 text-white font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all appearance-none">
+<option value="football">7v7 Football Turf</option>
+<option value="football5">5v5 Football Turf</option>
+<option value="cricket">Cricket Nets</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-xs text-on-surface-variant font-label-caps">YOUR NAME</label>
+<input class="w-full bg-surface-container-highest/50 border border-white/10 rounded-xl px-4 py-4 text-white font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all" placeholder="Enter full name" type="text"/>
+</div>
+<div class="space-y-2 md:col-span-2">
+<label class="text-xs text-on-surface-variant font-label-caps">PHONE NUMBER</label>
+<input class="w-full bg-surface-container-highest/50 border border-white/10 rounded-xl px-4 py-4 text-white font-body-md focus:border-primary-container focus:ring-1 focus:ring-primary-container outline-none transition-all" placeholder="+91 00000 00000" type="tel"/>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-white/10 pt-6 mt-2">
+<div>
+<div class="text-sm text-on-surface-variant mb-1">Total Amount</div>
+<div class="text-2xl font-h2 text-white">₹1,200</div>
+</div>
+<!-- Confirm state mock button -->
+<button id="confirmBookingBtn" class="font-button text-button bg-primary-container text-on-primary-container px-10 py-4 rounded-xl shadow-[0_0_20px_rgba(0,255,156,0.3)] hover:shadow-[0_0_30px_rgba(0,255,156,0.5)] transition-all flex items-center gap-3 relative overflow-hidden group">
+<span class="relative z-10 flex items-center gap-2">
+                        Confirm Booking
+                        <span class="material-symbols-outlined text-xl transition-transform group-hover:translate-x-1">arrow_forward</span>
+</span>
+<div class="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-0 transition-transform duration-500 ease-out z-0"></div>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Showcase -->
+<section class="py-xl relative overflow-hidden" id="showcase">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent via-surface-container/20 to-transparent z-0"></div>
+<div class="max-w-[1440px] mx-auto px-4 md:px-8 relative z-10 fade-in-up">
+<div class="relative rounded-3xl overflow-hidden aspect-[21/9] md:aspect-[21/9] min-h-[400px] border border-white/10 shadow-[0_0_50px_rgba(0,0,0,0.5)] group">
+<img alt="cinematic action shot of football players on artificial turf under professional stadium lighting, dramatic shadows" class="w-full h-full object-cover transition-transform duration-[800ms] group-hover:scale-105" data-alt="cinematic action shot of football players on artificial turf under professional stadium lighting, dramatic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4fX-nvNRHIH-jRaKJ6NQaP5-SCYgJtTT8uAysel02GzN0rwTepn0TiXASTF7_MUNvg0NgnDeBtBdxAjJzOLDsQFJcrc2B4WLAYJtCl7ECksYISpAxp3fgfx6rESW4gcCSzlYKkDE6TdWeyDvfSzmSUAf0iZXqd26LhCGDgut3dSRjHD2S4Lm1tVUerm9XE3tLNAhn52F6We2nSXXWFh3WX30CYR5hyGI4ZgTSBC5uDJFoKij5iWwTlRmTZtkROyJbhnK3dhVSDsQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent flex flex-col justify-end p-8 md:p-16">
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+<button class="w-20 h-20 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white hover:bg-primary-container hover:text-on-primary-container transition-all duration-500 relative group/btn">
+<div class="absolute inset-0 rounded-full border-2 border-primary-container opacity-0 group-hover/btn:opacity-100 transition-opacity duration-500"></div>
+<span class="material-symbols-outlined text-4xl ml-2">play_arrow</span>
+</button>
+</div>
+<div class="relative z-10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container/20 border border-primary-container/30 text-primary-container text-xs font-bold mb-4">
+<span class="material-symbols-outlined text-sm">movie</span> 4K EXPERIENCE
+                    </div>
+<h2 class="font-display-hero text-4xl md:text-6xl text-white drop-shadow-xl mb-4">Play Under Professional Lights</h2>
+<p class="text-lg text-white/80 max-w-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">Feel the electric atmosphere of a professional stadium setup, right in your neighborhood.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary-container/5"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[300px] bg-gradient-to-r from-transparent via-primary-container/10 to-transparent blur-3xl rounded-full"></div>
+<div class="relative z-10 max-w-4xl mx-auto px-8 text-center fade-in-up">
+<h2 class="font-h1 text-4xl md:text-5xl text-white mb-6 drop-shadow-lg">Ready to Book Your Game?</h2>
+<p class="text-xl text-on-surface-variant mb-10">Join hundreds of players who experience premium turf everyday.</p>
+<button class="font-button text-button bg-primary-container text-on-primary-container px-12 py-5 rounded-full text-lg shadow-[0_0_30px_rgba(0,255,156,0.3)] hover:shadow-[0_0_50px_rgba(0,255,156,0.5)] hover:scale-[1.03] transition-all duration-500">
+            Book Now - ₹800/hr
+        </button>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-16 bg-[#0A0A0A] border-t border-white/5">
+<div class="max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+<div class="col-span-1 md:col-span-2 lg:col-span-1">
+<div class="text-xl font-black text-white/20 font-['Space_Grotesk'] mb-6">VAADIVAASAL TURF</div>
+<p class="text-white/40 text-sm font-['Space_Grotesk'] leading-relaxed">
+                Elevating the standard of local sports infrastructure. Premium astroturf, professional lighting, and seamless booking experience.
+            </p>
+</div>
+<div>
+<h4 class="text-white font-['Space_Grotesk'] font-bold mb-4 tracking-wider text-sm">LINKS</h4>
+<ul class="space-y-3">
+<li><a class="text-white/40 hover:text-[#00FF9C] hover:translate-x-1 transition-transform duration-200 block font-['Space_Grotesk'] text-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-white/40 hover:text-[#00FF9C] hover:translate-x-1 transition-transform duration-200 block font-['Space_Grotesk'] text-sm" href="#">Terms of Service</a></li>
+<li><a class="text-white/40 hover:text-[#00FF9C] hover:translate-x-1 transition-transform duration-200 block font-['Space_Grotesk'] text-sm" href="#">Contact Support</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-['Space_Grotesk'] font-bold mb-4 tracking-wider text-sm">COMPANY</h4>
+<ul class="space-y-3">
+<li><a class="text-white/40 hover:text-[#00FF9C] hover:translate-x-1 transition-transform duration-200 block font-['Space_Grotesk'] text-sm" href="#">Partner with Us</a></li>
+<li><a class="text-white/40 hover:text-[#00FF9C] hover:translate-x-1 transition-transform duration-200 block font-['Space_Grotesk'] text-sm" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<div class="text-[#00FF9C] font-['Space_Grotesk'] text-sm tracking-normal mb-2">
+                © 2024 VAADIVAASAL TURF. BEYOND THE WHISTLE.
+            </div>
+<div class="flex gap-4 mt-6">
+<!-- Social placeholders -->
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-[#00FF9C] hover:text-black transition-colors" href="#"><span class="material-symbols-outlined text-sm">link</span></a>
+<a class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-[#00FF9C] hover:text-black transition-colors" href="#"><span class="material-symbols-outlined text-sm">mail</span></a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Scroll Reveal Animation (Intersection Observer)
+        const observerOptions = {
+            root: null, 
+            rootMargin: '0px 0px -10% 0px',
+            threshold: 0.1
+        };
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+        // Subtle Parallax logic
+        const parallaxBg = document.getElementById('parallax-bg');
+        if (parallaxBg && window.innerWidth > 768) {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.scrollY;
+                if(scrolled < 800) {
+                    parallaxBg.style.transform = `translate3d(0, ${scrolled * 0.025}px, 0)`;
+                }
+            }, {passive: true});
+        }
+
+        // Booking Time Slots Selection Interaction
+        const slots = document.querySelectorAll('#booking button:not(.cursor-not-allowed):not(#confirmBookingBtn)');
+        let selectedSlot = document.querySelector('#booking button.bg-primary-container');
+        slots.forEach(slot => {
+            // Ignore chevron buttons by checking content length/type
+            if(slot.textContent.includes('chevron')) return; 
+            slot.addEventListener('click', (e) => {
+                if(selectedSlot) {
+                    selectedSlot.className = 'px-6 py-3 rounded-xl font-button text-sm border border-white/10 text-white hover:border-secondary-container hover:text-secondary-container hover:bg-secondary-container/5 transition-all hover:-translate-y-1';
+                }
+                const t = e.currentTarget;
+                t.className = 'px-6 py-3 rounded-xl font-button text-sm bg-primary-container text-on-primary-container shadow-[0_0_20px_rgba(0,255,156,0.4)] scale-[1.03] border border-primary-container ring-2 ring-primary-container/20 transition-all';
+                selectedSlot = t;
+            });
+        });
+
+        // Booking Button Confirmation Flow
+        const confirmBtn = document.getElementById('confirmBookingBtn');
+        const toast = document.querySelector('.toast-slide-down');
+        if (confirmBtn && toast) {
+            confirmBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (confirmBtn.classList.contains('processing')) return;
+                
+                const originalHtml = confirmBtn.innerHTML;
+                confirmBtn.classList.add('processing');
+                confirmBtn.innerHTML = `<span class="relative z-10 flex items-center gap-2"><div class="spinner"></div>Processing...</span>`;
+                
+                setTimeout(() => {
+                    // Success Step
+                    confirmBtn.innerHTML = `<span class="relative z-10 flex items-center gap-2"><span class="material-symbols-outlined">check</span>Confirmed!</span>`;
+                    confirmBtn.classList.remove('bg-primary-container', 'text-on-primary-container');
+                    confirmBtn.classList.add('bg-white', 'text-black', 'scale-[1.03]');
+                    
+                    // Show Toast Notification
+                    toast.classList.add('show');
+                    
+                    // Revert after 3 seconds
+                    setTimeout(() => {
+                        toast.classList.remove('show');
+                        confirmBtn.innerHTML = originalHtml;
+                        confirmBtn.classList.remove('processing', 'bg-white', 'text-black', 'scale-[1.03]');
+                        confirmBtn.classList.add('bg-primary-container', 'text-on-primary-container');
+                    }, 3000);
+                }, 1200); // 1.2s loading simulation
+            });
+        }
+    });
+</script>
+</body></html>
